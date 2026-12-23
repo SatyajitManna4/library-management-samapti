@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Controllers\BaseController;
 use App\Models\BookRequestModel;
 
 class LibrarianController extends BaseController

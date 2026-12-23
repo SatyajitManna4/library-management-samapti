@@ -15,8 +15,9 @@ class AuthController extends BaseController
     public function login()
     {
         $userModel = new UserModel();
-        $email     = $this->request->getPost('user_email');
-        $password  = $this->request->getPost('password');
+        $email    = $this->request->getPost('user_email');
+        $password = $this->request->getPost('password');
+
 
         $user = $userModel->where('user_email', $email)->first();
 
@@ -24,6 +25,7 @@ class AuthController extends BaseController
             session()->set([
                 'user_id'    => $user['id'],
                 'username'   => $user['username'],
+                'user_email' => $user['user_email'],
                 'user_role'  => $user['user_role'],
                 'isLoggedIn' => true,
             ]);
@@ -57,14 +59,15 @@ class AuthController extends BaseController
         if (! $this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
-
+        
         $userModel = new UserModel();
-        $userModel->save([
+        $userModel->insert([
             'username'   => $this->request->getPost('username'),
             'user_email' => $this->request->getPost('user_email'),
             'password'   => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
             'user_role'  => $this->request->getPost('user_role'),
         ]);
+        
 
         return redirect()->to('/')->with('success', 'Account created! Please sign in.');
     }
@@ -75,3 +78,7 @@ class AuthController extends BaseController
         return redirect()->to('/')->with('success', 'Logged out successfully.');
     }
 }
+
+
+
+

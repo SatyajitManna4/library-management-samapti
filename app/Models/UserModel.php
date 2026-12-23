@@ -10,23 +10,21 @@ class UserModel extends Model
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
     protected $returnType       = 'array';
-    protected $createdField     ='created_at';
 
-
-    protected $allowedFields    = [
+    protected $allowedFields = [
         'username',
         'user_email',
         'password',
         'user_role',
     ];
-    
+
     protected $validationRules = [
-        'username'                    => 'required|alpha_space|min_length[2]|max_length[100]',
-        'email'                       => 'required|valid_email|max_length[150]',
-        'author'                      => 'required|alpha_space|min_length[2]|max_length[100]',
-        'password'                    => 'required|min_length[8]|max_length[12]',
-        'user_role'                   => 'required|in_list[reader,libraian]',
+        'id'         => 'permit_empty|is_natural_no_zero',
+        'username'   => 'required|alpha_space|min_length[2]|max_length[100]',
+        'user_email' => 'required|valid_email|max_length[150]|is_unique[users.user_email,id,{id}]',
+        'password'   => 'required|min_length[8]|max_length[255]',
+        'user_role'  => 'required|in_list[reader,librarian]',
     ];
 
-    protected $useTimestamps    = false;
+    protected $useTimestamps = false;
 }
