@@ -149,19 +149,20 @@
       <?= csrf_field() ?>
 
       <div class="form-group">
-        <label for="bookname">Book Name</label>
-        <input type="text" id="bookname" name="bookname" value="<?= old('bookname') ?>" placeholder="Enter book name" required>
+        <label for="book_title">Book Name</label>
+        <input type="text" id="book_title" name="book_title" value="<?= old('book_title') ?>" placeholder="Enter book name" required>
       </div>
 
       <div class="form-group">
-        <label for="book_author">Author</label>
-        <input type="text" id="book_author" name="book_author" value="<?= old('book_author') ?>" placeholder="Enter author name" required>
+        <label for="author">Author</label>
+        <input type="text" id="author" name="author" value="<?= old('author') ?>" placeholder="Enter author name" required>
       </div>
 
       <div class="form-group">
-        <label for="reason">Description</label>
-        <input type="text" id="reason" name="reason" value="<?= old('reason') ?>" placeholder="Reason for request" required>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" style="width:stretch;" placeholder="Reason for request" required><?= old('description') ?></textarea>
       </div>
+
 
       <button type="submit" class="btn-submit">Request</button>
     </form>

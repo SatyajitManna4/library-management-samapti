@@ -25,9 +25,9 @@ class UserController extends BaseController
     public function submitRequest()
     {
         $rules = [
-            'bookname'    => 'required|min_length[2]|max_length[255]',
-            'book_author' => 'required|min_length[2]|max_length[255]',
-            'reason'      => 'required|min_length[3]|max_length[500]',
+            'book_title'       => 'required|min_length[1]|max_length[50]',
+            'author'           => 'required|regex_match[^[\p{L}\p{M}]]|min_length[1]|max_length[50]',
+            'description'      => 'required|min_length[3]|max_length[200]',
         ];
 
         if (!$this->validate($rules)) {
@@ -38,11 +38,11 @@ class UserController extends BaseController
         $userId = session()->get('user_id') ?? session()->get('id');
 
         $data = [
-            'user_id'     => $userId,
-            'bookname'    => $this->request->getPost('bookname'),
-            'book_author' => $this->request->getPost('book_author'),
-            'reason'      => $this->request->getPost('reason'),
-            'status'      => 'pending',
+            'user_id'          => $userId,
+            'book_title'       => $this->request->getPost('book_title'),
+            'author'           => $this->request->getPost('author'),
+            'description'      => $this->request->getPost('description'),
+            'status'           => 'pending',
         ];
 
         if ($bookRequestModel->save($data)) {
