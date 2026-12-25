@@ -17,6 +17,9 @@ $routes->get('logout', 'AuthController::logout');
 $routes->get('auth/google', 'AuthController::googleLogin');
 $routes->get('auth/google-callback', 'AuthController::googleCallback');
 
+$routes->get('auth/facebook', 'AuthController::facebookLogin');
+$routes->get('auth/facebook-callback', 'AuthController::facebookCallback');
+
 $routes->group('', ['filter' => 'role:reader'], static function ($routes) {
     $routes->get('user/dashboard', 'UserController::index');
     $routes->get('user/reader_view', 'UserController::create');
